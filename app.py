@@ -10,6 +10,7 @@ st.set_page_config(page_title=brand["nom"], page_icon="🎮")
 import pages_argent  # noqa: E402
 import pages_equipe  # noqa: E402
 import pages_export  # noqa: E402
+import pages_ouverture  # noqa: E402
 import pages_salle  # noqa: E402
 
 # (page, titre, icône, clé activable depuis Réglages, réservé aux admins)
@@ -32,6 +33,7 @@ SECTIONS = {
     ],
     "Administration": [
         (pages_equipe.documents, "Documents", "📁", None, True),
+        (pages_ouverture.ouverture, "Avant l'ouverture", "🚀", None, True),
         (pages_export.exports, "Exports et rapports", "📤", None, True),
         (pages_equipe.apparence, "Apparence", "🎨", None, True),
         ("views/reglages.py", "Réglages", "⚙️", None, True),
