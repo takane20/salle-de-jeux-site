@@ -1,0 +1,16 @@
+name: Reveil Supabase
+
+on:
+  schedule:
+    - cron: "0 8 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Faire une requete sur la base
+        run: |
+          curl --fail --silent --show-error \
+            "${{ secrets.SUPABASE_URL }}/rest/v1/branding?select=id&limit=1" \
+            -H "apikey: ${{ secrets.SUPABASE_KEY }}"
