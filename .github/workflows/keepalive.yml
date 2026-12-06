@@ -2,15 +2,29 @@ name: Reveil Supabase
 
 on:
   schedule:
-    - cron: "0 8 */3 * *"
+    - cron: "0 7 * * *"
+    - cron: "0 17 * * *"
   workflow_dispatch:
 
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Faire une requete sur la base
+      - name: Salle de jeux
+        continue-on-error: true
         run: |
-          curl --fail --silent --show-error \
-            "${{ secrets.SUPABASE_URL }}/rest/v1/branding?select=id&limit=1" \
-            -H "apikey: ${{ secrets.SUPABASE_KEY }}"
+          for i in 1 2 3; do
+            curl --fail --silent --show-error \
+              "${{ secrets.SUPABASE_URL }}/rest/v1/branding?select=id&limit=1" \
+              -H "apikey: ${{ secrets.SUPABASE_KEY }}"
+            sleep 2
+          done
+      - name: Bucket list du couple
+        continue-on-error: true
+        run: |
+          for i in 1 2 3; do
+            curl --fail --silent --show-error \
+              "${{ secrets.COUPLE_SUPABASE_URL }}/rest/v1/NOM_DE_TABLE?select=*&limit=1" \
+              -H "apikey: ${{ secrets.COUPLE_SUPABASE_KEY }}"
+            sleep 2
+          done
