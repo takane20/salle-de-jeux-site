@@ -24,7 +24,16 @@ jobs:
         run: |
           for i in 1 2 3; do
             curl --fail --silent --show-error \
-              "${{ secrets.COUPLE_SUPABASE_URL }}/rest/v1/NOM_DE_TABLE?select=*&limit=1" \
+              "${{ secrets.COUPLE_SUPABASE_URL }}/rest/v1/activities?select=id&limit=1" \
               -H "apikey: ${{ secrets.COUPLE_SUPABASE_KEY }}"
+            sleep 2
+          done
+      - name: Projet du compte Matech
+        continue-on-error: true
+        run: |
+          for i in 1 2 3; do
+            curl --fail --silent --show-error \
+              "${{ secrets.ECOPARVIS_SUPABASE_URL }}/rest/v1/visites?select=id&limit=1" \
+              -H "apikey: ${{ secrets.ECOPARVIS_SUPABASE_KEY }}"
             sleep 2
           done
