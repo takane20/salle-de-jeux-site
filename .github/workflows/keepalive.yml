@@ -28,7 +28,7 @@ jobs:
               -H "apikey: ${{ secrets.COUPLE_SUPABASE_KEY }}"
             sleep 2
           done
-      - name: Projet du compte Matech
+      - name: Ecoparvis
         continue-on-error: true
         run: |
           for i in 1 2 3; do
